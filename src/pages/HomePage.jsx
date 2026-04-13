@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Compass, Globe2, Map, Shield } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Button } from '../components/ui/Button';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 export function HomePage() {
+  const { ref: featuresRef, isInView: featuresInView } = useScrollAnimation({ threshold: 0.2 });
+  const { ref: ctaRef, isInView: ctaInView } = useScrollAnimation({ threshold: 0.2 });
+
   const features = [
     {
       icon: <Globe2 className="w-8 h-8 text-indigo-500" />,
@@ -57,19 +62,27 @@ export function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-white dark:bg-slate-800/50">
+      <section ref={featuresRef} className="py-20 bg-white dark:bg-slate-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={featuresInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
             <h2 className="text-3xl font-bold font-heading mb-4 text-slate-900 dark:text-white">Why use Smart Travel Explorer?</h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               We provide a fast, beautiful, and intuitive way to access country data for your research, education, or curiosity.
             </p>
-          </div>
+          </motion.div>
           
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, idx) => (
-              <div 
+              <motion.div 
                 key={idx}
+                initial={{ opacity: 0, y: 50 }}
+                animate={featuresInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                transition={{ duration: 0.5, delay: idx * 0.15 }}
                 className="bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl border border-slate-100 dark:border-slate-700 hover:-translate-y-2 transition-transform duration-300"
               >
                 <div className="bg-white dark:bg-slate-700 w-16 h-16 rounded-xl flex items-center justify-center shadow-sm mb-6 border border-slate-100 dark:border-slate-600">
@@ -79,20 +92,25 @@ export function HomePage() {
                 <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                   {feature.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-indigo-600 relative overflow-hidden">
+      <section ref={ctaRef} className="py-24 bg-indigo-600 relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10" 
              style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }}>
         </div>
         
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={ctaInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
+        >
           <h2 className="text-3xl md:text-4xl font-bold font-heading text-white mb-6">
             Ready to learn about a new country?
           </h2>
@@ -104,7 +122,7 @@ export function HomePage() {
               Browse All Countries
             </Button>
           </Link>
-        </div>
+        </motion.div>
       </section>
     </PageTransition>
   );

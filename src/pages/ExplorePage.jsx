@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { PageTransition } from '../components/layout/PageTransition';
 import { CountryCard } from '../components/ui/CountryCard';
 import { SkeletonCard } from '../components/ui/SkeletonCard';
@@ -37,27 +37,29 @@ export function ExplorePage() {
   }, [debouncedSearchTerm, region, fetchCountries]);
 
   // Handle Pagination logic
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentCountries = countries.slice(indexOfFirstItem, indexOfLastItem);
+  const currentCountries = useMemo(() => {
+    const indexOfLastItem = currentPage * itemsPerPage;
+    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    return countries.slice(indexOfFirstItem, indexOfLastItem);
+  }, [currentPage, countries]);
 
-  const handleClearFilters = () => {
+  const handleClearFilters = useCallback(() => {
     setSearchTerm('');
     setRegion('');
-  };
+  }, []);
 
-  const containerVariants = {
+  const containerVariants = useMemo(() => ({
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: { staggerChildren: 0.05 }
     }
-  };
+  }), []);
 
-  const itemVariants = {
+  const itemVariants = useMemo(() => ({
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0 }
-  };
+  }), []);
 
   return (
     <PageTransition>

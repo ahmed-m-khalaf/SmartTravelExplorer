@@ -1,59 +1,81 @@
 # Smart Travel Explorer
 
-A production-level Single Page Application (SPA) that lets users explore countries around the world. Built with React 19, Vite, TailwindCSS v4, and Framer Motion. 
+A highly interactive, production-ready React Single Page Application for exploring country data using the REST Countries API. Upgraded to feature senior-level optimizations, an advanced design system, and a custom reusable component library.
 
-Uses the [REST Countries API](https://restcountries.com/) as the data source.
+## 🚀 Key Features & Senior-Level Upgrades
 
-## Features
+### 1. Robust Architecture
+- **State Management**: Centralized `FavoritesContext` and `ToastContext` providing a single source of truth across the app.
+- **Error Boundaries**: React Class Component `<ErrorBoundary>` wrapping all routes to prevent full app crashes.
+- **Performance Optimizations**: 
+  - `React.lazy()` and `<Suspense>` for route-based code splitting.
+  - `React.memo` for list items like `<CountryCard>`.
+  - `useMemo` and `useCallback` to prevent unnecessary re-renders in heavy components like `ExplorePage`.
+  - API Caching via in-memory `Map` with a 5-minute TTL to reduce redundant network waterfalls.
 
-- **Explore Page**: Grid of countries with search, region filtering, and client-side pagination.
-- **Debounced Search**: Optimized search input to reduce unnecessary API calls.
-- **Details Page**: Comprehensive country details including borders, currencies, languages, and a link to Google Maps.
-- **Favorites System**: Save and persist your favorite countries using `localStorage`.
-- **Dark Mode**: Fully implemented dark mode with user preference persistence.
-- **Animations**: Smooth page transitions and micro-interactions powered by Framer Motion.
-- **Responsive Design**: Mobile-first premium UI built with TailwindCSS v4.
-- **Error Handling**: Graceful error and empty states for robust user experience.
+### 2. Custom Component System
+A fully reusable, heavily typed (via props logic), and Tailwind-styled UI library:
+- `<Button>`: Variants (primary, secondary, outline, ghost) and sizes.
+- `<Input>`: Handles visual state for focused, disabled, and error contexts.
+- `<Modal>`: Fully accessible generic modal with focus-trapping logic, body scroll locking, and Framer Motion entrance/exit animations.
+- `<Toast>`: Stackable notification system for user feedback.
 
-## Tech Stack
+### 3. Accessibility (a11y)
+- Full ARIA compliance (`aria-label`, `aria-hidden`, `aria-expanded`, `aria-invalid`, `role="button/search/article"`).
+- Keyboard navigable modales and dropdowns.
 
-- **Framework**: React 19
-- **Build Tool**: Vite
-- **Styling**: TailwindCSS v4
-- **Routing**: React Router v7
-- **Animations**: Framer Motion
-- **Networking**: Axios
-- **Icons**: Lucide React
+### 4. Advanced Animations
+- Smooth page transitions via `framer-motion` `<AnimatePresence>`.
+- Scroll-Triggered animations using custom `IntersectionObserver` hook (`useScrollAnimation.js`).
+- Staggered entrances for list items and feature grids.
 
-## Getting Started
+## 💅 Design System
 
-### Prerequisites
+This app implements a custom design system mapped to semantic Tailwind CSS tokens:
 
-- Node.js (v18+)
+### Typography
+- **Heading**: `"Space Grotesk"` - Used for all `h1`-`h6` tags elements to provide a modern, numeric-friendly technical feel.
+- **Body**: `"Inter"` - Used for all paragraphs and UI text for maximum legibility.
 
-### Installation
+### Colors
+- **Primary**: Indigo (`#6366f1`) - Main calls to action.
+- **Accent**: Cyan (`#06b6d4`) - Secondary decorative elements.
+- **Backgrounds**: Light (`#f8fafc`), Dark (`#0f172a`).
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+### Shadows & Depth
+- **Glassmorphism**: Achieved using `.glass-card` (`bg-white/80 backdrop-blur-md`).
+- Semantic shadow tokens defined in `index.css` (e.g. `--shadow-floating`, `--shadow-glowing`).
 
-### Building for Production
+## 📁 Project Structure
 
 ```bash
-npm run build
+src/
+├── api/          # Axios instances and API services
+├── components/   # UI Library
+│   ├── layout/   # Navbar, Footer, PageTransitions
+│   ├── shared/   # ErrorBoundary, Filters, Search
+│   └── ui/       # Button, Card, Input, Modal, Toast
+├── context/      # Theme, Favorites, Toast
+├── hooks/        # Custom hooks (e.g., useCountries, useScrollAnimation)
+├── pages/        # Lazy-loaded route components
+└── utils/        # Formatters and pure functions
 ```
 
-## Deployment
+## 🛠️ Tech Stack
+- Frontend: **React 19**
+- Routing: **React Router v7**
+- Styling: **Tailwind CSS v4**
+- API Layer: **Axios**
+- Animations: **Framer Motion**
+- Icons: **Lucide React**
+- Build Tool: **Vite**
 
-This project is configured for deployment on Vercel. A `vercel.json` file is included to ensure client-side routing works correctly.
+## 🏃‍♂️ Getting Started
 
-1. Create a new project on Vercel
-2. Connect your Git repository
-3. Vercel will automatically detect Vite and configure the build settings (`npm run build` and `dist` output directory)
-4. Deploy!
+```bash
+# Install dependencies
+npm install
+
+# Start local dev server
+npm run dev
+```

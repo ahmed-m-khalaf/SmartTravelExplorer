@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, HeartOff } from 'lucide-react';
@@ -5,7 +6,7 @@ import { Badge } from './Badge';
 import { formatPopulation } from '../../utils/helpers';
 import { useFavorites } from '../../hooks/useFavorites';
 
-export function CountryCard({ country }) {
+export const CountryCard = memo(function CountryCard({ country }) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const isFav = isFavorite(country.cca3);
 
@@ -18,6 +19,8 @@ export function CountryCard({ country }) {
     <motion.div
       whileHover={{ y: -8 }}
       className="glass-card flex flex-col group overflow-hidden rounded-2xl h-full block"
+      role="article"
+      aria-label={`Country details for ${country.name?.common}`}
     >
       <Link to={`/country/${country.cca3}`} className="flex flex-col h-full outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
         <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -29,12 +32,14 @@ export function CountryCard({ country }) {
           />
           <button 
             onClick={handleFavoriteClick}
+            aria-label={isFav ? `Remove ${country.name?.common} from favorites` : `Add ${country.name?.common} to favorites`}
+            aria-pressed={isFav}
             className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-sm transition-all duration-300 
               ${isFav 
                 ? 'bg-rose-500/20 text-rose-500 border border-rose-500/50 hover:bg-rose-500/30' 
                 : 'bg-white/20 text-white border border-white/50 hover:bg-white/40'}`}
           >
-            {isFav ? <Heart className="w-5 h-5 fill-current" /> : <Heart className="w-5 h-5" />}
+            {isFav ? <Heart className="w-5 h-5 fill-current" aria-hidden="true" /> : <Heart className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
         
@@ -69,4 +74,4 @@ export function CountryCard({ country }) {
       </Link>
     </motion.div>
   );
-}
+});

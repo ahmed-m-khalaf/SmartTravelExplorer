@@ -24,6 +24,8 @@ export function Button({
   return (
     <button 
       className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      role="button"
+      aria-disabled={props.disabled}
       {...props}
     >
       {children}

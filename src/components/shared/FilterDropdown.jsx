@@ -8,6 +8,7 @@ export function FilterDropdown({ value, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        aria-label="Filter by region"
         className="appearance-none block w-full pl-4 pr-10 py-3.5 bg-white dark:bg-slate-800 border-none rounded-xl shadow-md shadow-slate-200/50 dark:shadow-none text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all cursor-pointer"
       >
         <option value="">Filter by Region</option>
